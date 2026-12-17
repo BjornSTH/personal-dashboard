@@ -112,6 +112,9 @@ func writeJSON(w http.ResponseWriter, status int, v any) {
 	_ = json.NewEncoder(w).Encode(v)
 }
 func fail(w http.ResponseWriter, status int, code, msg string) {
+	if status >= 500 {
+		log.Printf("api error code=%s: %s", code, msg)
+	}
 	writeJSON(w, status, errBody{APIError{code, msg}})
 }
 func decode(w http.ResponseWriter, r *http.Request, v any) bool {
@@ -409,9 +412,9 @@ type deckCard struct{ Key, Name, Meaning string }
 
 var deck = []deckCard{{"fool", "Шут", "Открытость новому опыту и любопытство."}, {"magician", "Маг", "Сосредоточенность на доступных инструментах."}, {"priestess", "Верховная жрица", "Время прислушаться к собственным наблюдениям."}, {"empress", "Императрица", "Забота и внимание к тому, что растёт."}, {"emperor", "Император", "Структура может помочь навести порядок."}, {"hierophant", "Иерофант", "Обмен знаниями и традициями."}, {"lovers", "Влюблённые", "Важность согласованных решений."}, {"chariot", "Колесница", "Направление усилий к выбранной цели."}, {"strength", "Сила", "Терпение и мягкая настойчивость."}, {"hermit", "Отшельник", "Спокойное время для размышлений."}, {"wheel", "Колесо фортуны", "Изменения — повод пересмотреть привычный подход."}, {"justice", "Справедливость", "Взвешенный взгляд на разные стороны."}, {"hanged", "Повешенный", "Новый ракурс может быть полезен."}, {"death", "Смерть", "Завершение этапа освобождает место переменам."}, {"temperance", "Умеренность", "Баланс и последовательность."}, {"devil", "Дьявол", "Полезно заметить привычки и ограничения."}, {"tower", "Башня", "Перемены помогают увидеть слабые места."}, {"star", "Звезда", "Надежда и восстановление интереса."}, {"moon", "Луна", "Неопределённость приглашает к внимательности."}, {"sun", "Солнце", "Ясность и радость от простых вещей."}, {"judgement", "Суд", "Переосмысление предыдущего опыта."}, {"world", "Мир", "Завершённый цикл и целостный взгляд."}}
 
-func (s *Server) getCard(date string) (Card, error) {
+func (s *Server) getCard(ctx context.Context, date string) (Card, error) {
 	var key, at string
-	e := s.db.QueryRow(`SELECT card_key,drawn_at FROM tarot_draws WHERE selected_date=?`, date).Scan(&key, &at)
+	e := s.db.QueryRowContext(ctx, `SELECT card_key,drawn_at FROM tarot_draws WHERE selected_date=?`, date).Scan(&key, &at)
 	if e != nil {
 		return Card{}, e
 	}
@@ -428,7 +431,7 @@ func (s *Server) getTarot(w http.ResponseWriter, r *http.Request) {
 		fail(w, 400, "VALIDATION_ERROR", "Некорректная дата")
 		return
 	}
-	c, e := s.getCard(d)
+	c, e := s.getCard(r.Context(), d)
 	if errors.Is(e, sql.ErrNoRows) {
 		writeJSON(w, 200, map[string]any{"date": d, "drawn": false})
 		return
@@ -462,7 +465,7 @@ func (s *Server) drawTarot(w http.ResponseWriter, r *http.Request) {
 		fail(w, 500, "INTERNAL", "Не удалось сохранить карту")
 		return
 	}
-	card, e := s.getCard(x.Date)
+	card, e := s.getCard(r.Context(), x.Date)
 	if e != nil {
 		fail(w, 500, "INTERNAL", "Не удалось загрузить карту")
 		return
