@@ -12,7 +12,7 @@ CREATE TABLE IF NOT EXISTS habit_completions (
 );
 CREATE INDEX IF NOT EXISTS completion_date_idx ON habit_completions(completion_date);
 CREATE TABLE IF NOT EXISTS news_sources (
- id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, feed_url TEXT NOT NULL UNIQUE, enabled INTEGER NOT NULL DEFAULT 1 CHECK(enabled IN (0,1)), last_fetched_at TEXT
+ id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, feed_url TEXT NOT NULL UNIQUE, enabled INTEGER NOT NULL DEFAULT 1 CHECK(enabled IN (0,1)), last_fetched_at TEXT, last_error TEXT
 );
 CREATE TABLE IF NOT EXISTS news_articles (
  id INTEGER PRIMARY KEY AUTOINCREMENT, source_id INTEGER NOT NULL REFERENCES news_sources(id), external_id TEXT NOT NULL,

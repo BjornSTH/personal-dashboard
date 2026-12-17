@@ -199,11 +199,22 @@ func TestResetAdaptationPreservesProfileAndRSSFailureIsolation(t *testing.T) {
 	if count != 1 || len(issues) != 1 {
 		t.Fatalf("partial RSS result count=%d issues=%v", count, issues)
 	}
+	if _, e := s.db.Exec(`UPDATE news_sources SET last_fetched_at='2026-12-16T00:00:00Z' WHERE name='Bad'`); e != nil {
+		t.Fatal(e)
+	}
+	var newsState struct {
+		Stale  bool     `json:"stale"`
+		Issues []string `json:"issues"`
+	}
+	w := call(t, s.Handler(), "GET", "/api/news", "")
+	if e := json.Unmarshal(w.Body.Bytes(), &newsState); e != nil || !newsState.Stale || len(newsState.Issues) == 0 {
+		t.Fatalf("stale cached news not reported: %s (%v)", w.Body.String(), e)
+	}
 	call(t, s.Handler(), "PUT", "/api/profile", `{"displayName":"Сохранить","birthDate":"1990-01-01","interests":["наука"]}`)
 	if _, e := s.db.Exec(`INSERT INTO news_feedback(article_id,value,updated_at) SELECT id,'like','now' FROM news_articles`); e != nil {
 		t.Fatal(e)
 	}
-	w := call(t, s.Handler(), "POST", "/api/news/adaptation/reset", `{}`)
+	w = call(t, s.Handler(), "POST", "/api/news/adaptation/reset", `{}`)
 	if w.Code != 200 {
 		t.Fatalf("reset: %d", w.Code)
 	}

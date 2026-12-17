@@ -20,6 +20,7 @@ import (
 	"path/filepath"
 	"regexp"
 	"sort"
+	"strconv"
 	"strings"
 	"time"
 
@@ -245,7 +246,7 @@ func habitID(r *http.Request) (int64, bool) {
 	id, e := strconvID(r.PathValue("id"))
 	return id, e == nil && id > 0
 }
-func strconvID(v string) (int64, error) { var id int64; _, e := fmt.Sscan(v, &id); return id, e }
+func strconvID(v string) (int64, error) { return strconv.ParseInt(strings.TrimSpace(v), 10, 64) }
 func (s *Server) patchHabit(w http.ResponseWriter, r *http.Request) {
 	id, ok := habitID(r)
 	if !ok {
@@ -653,7 +654,7 @@ func (s *Server) fetchSource(ctx context.Context, src Source) (int, error) {
 			count++
 		}
 	}
-	if _, e = s.db.ExecContext(ctx, `UPDATE news_sources SET last_fetched_at=? WHERE feed_url=?`, time.Now().UTC().Format(time.RFC3339), src.URL); e != nil {
+	if _, e = s.db.ExecContext(ctx, `UPDATE news_sources SET last_fetched_at=?,last_error=NULL WHERE feed_url=?`, time.Now().UTC().Format(time.RFC3339), src.URL); e != nil {
 		return count, e
 	}
 	return count, nil
@@ -682,8 +683,8 @@ func (s *Server) ensureSources(ctx context.Context) error {
 func (s *Server) refreshSources(ctx context.Context) (int, []string) {
 	select {
 	case s.refreshMu <- struct{}{}:
-	default:
-		return 0, []string{"Обновление уже выполняется"}
+	case <-ctx.Done():
+		return 0, []string{"Обновление новостей отменено"}
 	}
 	defer func() { <-s.refreshMu }()
 	if !s.lastRefresh.IsZero() && time.Since(s.lastRefresh) < 2*time.Minute {
@@ -702,6 +703,7 @@ func (s *Server) refreshSources(ctx context.Context) (int, []string) {
 		n, e := s.fetchSource(child, src)
 		cancel()
 		if e != nil {
+			_, _ = s.db.ExecContext(ctx, `UPDATE news_sources SET last_error=? WHERE feed_url=?`, e.Error(), src.URL)
 			issues = append(issues, src.Name)
 		} else {
 			total += n
@@ -834,16 +836,20 @@ func (s *Server) news(w http.ResponseWriter, r *http.Request) {
 		articles = articles[:12]
 	}
 	issues := []string{}
+	stale := false
 	for _, src := range s.sources {
 		if src.Enabled {
-			var at sql.NullString
-			e := s.db.QueryRowContext(r.Context(), `SELECT last_fetched_at FROM news_sources WHERE feed_url=?`, src.URL).Scan(&at)
+			var at, lastError sql.NullString
+			e := s.db.QueryRowContext(r.Context(), `SELECT last_fetched_at,last_error FROM news_sources WHERE feed_url=?`, src.URL).Scan(&at, &lastError)
 			if e != nil || !at.Valid {
 				issues = append(issues, src.Name)
+			} else if lastError.Valid && lastError.String != "" {
+				issues = append(issues, src.Name)
+				stale = true
 			}
 		}
 	}
-	writeJSON(w, 200, map[string]any{"articles": articles, "sources": s.sources, "issues": issues, "updatedAt": s.lastRefresh})
+	writeJSON(w, 200, map[string]any{"articles": articles, "sources": s.sources, "issues": issues, "stale": stale, "updatedAt": s.lastRefresh})
 }
 func reactionSignals(ctx context.Context, db *sql.DB) map[string]int {
 	rows, err := db.QueryContext(ctx, `SELECT a.title,a.summary,f.value FROM news_feedback f JOIN news_articles a ON a.id=f.article_id`)
