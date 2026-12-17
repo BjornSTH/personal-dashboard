@@ -1,0 +1,5 @@
+[
+  {"name":"BBC — Мир","url":"https://feeds.bbci.co.uk/news/world/rss.xml","enabled":true},
+  {"name":"Ars Technica","url":"https://feeds.arstechnica.com/arstechnica/index","enabled":true},
+  {"name":"NASA — новости","url":"https://www.nasa.gov/feed/","enabled":true}
+]

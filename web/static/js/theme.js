@@ -1,0 +1,3 @@
+const key='personal-rhythm-theme';
+export function initTheme(){const saved=localStorage.getItem(key);const theme=saved|| (matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');setTheme(theme);document.querySelector('#theme-toggle').addEventListener('click',()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark',true));}
+function setTheme(theme,save=false){document.documentElement.dataset.theme=theme;if(save)localStorage.setItem(key,theme);const dark=theme==='dark';document.querySelector('#theme-label').textContent=dark?'Дневная тема':'Ночная тема';document.querySelector('#theme-toggle').setAttribute('aria-label',`Включить ${dark?'дневную':'ночную'} тему`);}

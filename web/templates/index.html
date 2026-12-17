@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f6f5"><title>Личный ритм — календарь и новости</title>
+  <link rel="stylesheet" href="/static/css/styles.css">
+  <script type="module" src="/static/js/app.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Личный ритм — на главную"><span class="brand-mark">р.</span><span>личный ритм<small>ваш день, в одном месте</small></span></a>
+      <div class="top-date"><span class="eyebrow">ВЫБРАННЫЙ ДЕНЬ</span><strong id="top-date">—</strong></div>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Переключить тему"><span class="theme-icon" aria-hidden="true">◐</span><span id="theme-label">Ночная тема</span></button>
+    </header>
+
+    <main>
+      <section class="intro"><div><p class="eyebrow">ПЕРСОНАЛЬНОЕ ПРОСТРАНСТВО</p><h1 id="greeting">Ваш день начинается здесь</h1><p class="intro-sub">Небольшие привычки, важные мысли и новости по вашим интересам.</p></div><div class="date-chip"><span class="date-dot"></span><span id="date-caption">Сегодня — хороший день, чтобы начать</span></div></section>
+
+      <div class="dashboard">
+        <section class="card profile-card" aria-labelledby="profile-title">
+          <div class="card-head"><div><p class="eyebrow">О ВАС</p><h2 id="profile-title">Профиль</h2></div><span class="avatar" id="avatar">Я</span></div>
+          <form id="profile-form" class="profile-form">
+            <label>Как к вам обращаться<input id="display-name" name="displayName" maxlength="60" placeholder="Ваше имя"></label>
+            <label>Дата рождения<input id="birth-date" name="birthDate" type="date" required></label>
+            <p class="profile-facts" id="profile-facts">Заполните дату рождения, чтобы увидеть возраст и знак зодиака.</p>
+            <fieldset><legend>Интересы для новостной подборки</legend><div class="interest-grid" id="interest-list"></div></fieldset>
+            <div class="custom-interest"><label class="visually-hidden" for="custom-interest">Добавить свой интерес</label><input id="custom-interest" maxlength="40" placeholder="Свой интерес"><button type="button" id="add-interest" class="button button-soft">Добавить</button></div>
+            <div class="interest-tags" id="custom-tags"></div>
+            <button type="submit" class="button button-primary" id="save-profile">Сохранить профиль</button>
+            <p class="form-status" id="profile-status" role="status" aria-live="polite"></p>
+          </form>
+          <div class="profile-bottom"><span class="muted">Подборка учитывает ваши интересы и реакции.</span><button type="button" class="text-button" id="reset-adaptation">Сбросить адаптацию</button></div>
+        </section>
+
+        <section class="card calendar-card" aria-labelledby="calendar-title">
+          <div class="card-head"><div><p class="eyebrow">ПЛАНИРОВАНИЕ</p><h2 id="calendar-title">Календарь</h2></div><div class="month-nav"><button type="button" id="prev-month" aria-label="Предыдущий месяц">‹</button><strong id="month-label"></strong><button type="button" id="next-month" aria-label="Следующий месяц">›</button></div></div>
+          <div class="calendar-grid calendar-weekdays" aria-hidden="true"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span></div>
+          <div class="calendar-grid" id="calendar-days" role="group" aria-label="Дни месяца"></div>
+          <div class="calendar-footer"><span class="legend-dot"></span> Выбранная дата <button type="button" class="text-button" id="go-today">К сегодняшнему дню</button></div>
+        </section>
+
+        <section class="card habits-card" aria-labelledby="habits-title">
+          <div class="card-head"><div><p class="eyebrow">МАЛЕНЬКИЕ ШАГИ</p><h2 id="habits-title">Привычки <span class="count-badge" id="habit-count">0</span></h2></div><span class="completion-label" id="completion-label">На выбранный день</span></div>
+          <form id="habit-form" class="add-habit"><label class="visually-hidden" for="habit-title">Новая привычка</label><input id="habit-title" maxlength="100" placeholder="Например, прогулка 20 минут" required><button class="button button-primary" aria-label="Добавить привычку">+</button></form>
+          <p class="inline-status" id="habit-status" role="status"></p>
+          <div id="habit-list" class="habit-list" aria-live="polite"><p class="empty-state">Загружаем привычки…</p></div>
+          <p class="card-footnote">Отметки сохраняются отдельно для каждого дня.</p>
+        </section>
+
+        <section class="card news-card" aria-labelledby="news-title">
+          <div class="card-head"><div><p class="eyebrow">ВАШ ИНФОПОТОК</p><h2 id="news-title">Новости <span class="live-dot"></span></h2></div><button type="button" id="refresh-news" class="icon-button" aria-label="Обновить новости" title="Обновить новости">↻</button></div>
+          <p class="news-note">Материалы из RSS-лент, упорядоченные по вашим интересам и отметкам.</p>
+          <p class="news-status" id="news-status" role="status" aria-live="polite">Загружаем ленты…</p>
+          <div id="news-list" class="news-list"></div>
+          <div class="news-empty" id="news-empty" hidden><span class="empty-icon">↗</span><strong>Новостная лента пока пуста</strong><p>Попробуйте обновить источники или зайдите позже.</p><button type="button" class="button button-soft" id="news-retry">Повторить загрузку</button></div>
+          <p class="source-list" id="source-list"></p>
+        </section>
+
+        <section class="card daily-card" aria-labelledby="daily-title">
+          <div class="card-head"><div><p class="eyebrow">ПАУЗА ДЛЯ СЕБЯ</p><h2 id="daily-title">На сегодня</h2></div><span class="sparkle" aria-hidden="true">✳</span></div>
+          <div class="daily-block"><span class="mini-label">УСТАНОВКА ДНЯ</span><p id="affirmation" class="daily-quote">Загрузка…</p></div>
+          <div class="daily-block horoscope-block"><span class="mini-label">ГОРОСКОП <span id="zodiac-label"></span></span><p id="horoscope" class="daily-text">Заполните дату рождения в профиле, чтобы увидеть развлекательный гороскоп.</p></div>
+          <p class="disclaimer" id="daily-disclaimer">Развлекательный контент. Не является прогнозом или рекомендацией</p>
+        </section>
+
+        <section class="card tarot-card" aria-labelledby="tarot-title">
+          <div class="card-head"><div><p class="eyebrow">СИМВОЛ ДНЯ</p><h2 id="tarot-title">Карта Таро</h2></div><span class="card-glyph" aria-hidden="true">✧</span></div>
+          <div class="tarot-content" id="tarot-content"><div class="tarot-back" aria-hidden="true"><span>✦</span></div><p>Оставьте место случайности</p></div>
+          <button type="button" id="draw-card" class="button button-dark">Вытянуть карту</button>
+          <p class="disclaimer">Таро — развлекательный элемент, не руководство к действию</p>
+        </section>
+
+        <section class="card dice-card" aria-labelledby="dice-title">
+          <div class="card-head"><div><p class="eyebrow">СЛУЧАЙНЫЙ ВЫБОР</p><h2 id="dice-title">Бросок кубика</h2></div><span class="dice-icon" aria-hidden="true">⚄</span></div>
+          <div class="dice-controls"><label for="dice-sides">Кубик</label><select id="dice-sides"><option value="6">d6</option><option value="20">d20</option><option value="4">d4</option><option value="8">d8</option><option value="10">d10</option><option value="12">d12</option><option value="100">d100</option></select><button type="button" id="roll-dice" class="button button-primary">Бросить</button></div>
+          <div class="dice-result" id="dice-result"><span class="dice-placeholder">—</span><small>Новый бросок</small></div>
+          <div class="roll-history"><span class="mini-label">ИСТОРИЯ ЭТОГО ДНЯ</span><div id="dice-history" class="history-list">Пока бросков нет</div></div>
+          <p class="disclaimer">Развлекательный инструмент</p>
+        </section>
+      </div>
+    </main>
+    <footer><span>личный ритм</span><span>Данные хранятся локально на вашем сервере.</span></footer>
+  </div>
+</body>
+</html>
