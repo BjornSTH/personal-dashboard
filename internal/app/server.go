@@ -34,6 +34,17 @@ type Server struct {
 	client      *http.Client
 	lastRefresh time.Time
 	refreshMu   chan struct{}
+	tarotAssets map[string]tarotAsset
+}
+type tarotAsset struct {
+	Key         string `json:"key"`
+	Filename    string `json:"filename"`
+	LocalPath   string `json:"localPath"`
+	Artist      string `json:"artist"`
+	Edition     string `json:"edition"`
+	SourcePage  string `json:"sourcePage"`
+	OriginalURL string `json:"originalURL"`
+	License     string `json:"license"`
 }
 type Source struct {
 	Name    string `json:"name"`
@@ -57,11 +68,43 @@ func New(db *sql.DB, sourceFile string) (*Server, error) {
 	if err = json.Unmarshal(b, &s.sources); err != nil {
 		return nil, err
 	}
+	assetData, err := webassets.Files.ReadFile("assets/tarot/metadata.json")
+	if err != nil {
+		return nil, fmt.Errorf("load tarot metadata: %w", err)
+	}
+	var tarotList []tarotAsset
+	if err = json.Unmarshal(assetData, &tarotList); err != nil {
+		return nil, fmt.Errorf("decode tarot metadata: %w", err)
+	}
+	s.tarotAssets = make(map[string]tarotAsset, len(tarotList))
+	for _, asset := range tarotList {
+		if asset.Key == "" || asset.LocalPath == "" || asset.SourcePage == "" || asset.License == "" {
+			return nil, fmt.Errorf("incomplete tarot metadata for %q", asset.Key)
+		}
+		s.tarotAssets[asset.Key] = asset
+	}
+	if len(s.tarotAssets) != len(deck) {
+		return nil, fmt.Errorf("tarot assets: expected %d unique cards, got %d", len(deck), len(s.tarotAssets))
+	}
+	for _, card := range deck {
+		asset, ok := s.tarotAssets[card.Key]
+		if !ok || !strings.HasPrefix(asset.LocalPath, "/assets/tarot/") || filepath.Base(asset.LocalPath) != asset.Filename {
+			return nil, fmt.Errorf("missing or invalid local tarot asset for %q", card.Key)
+		}
+		if _, err = webassets.Files.ReadFile("assets/tarot/" + asset.Filename); err != nil {
+			return nil, fmt.Errorf("read tarot image %q: %w", card.Key, err)
+		}
+	}
 	staticFS, err := fs.Sub(webassets.Files, "static")
 	if err != nil {
 		return nil, err
 	}
 	s.mux.Handle("GET /static/", http.StripPrefix("/static/", http.FileServer(http.FS(staticFS))))
+	assetFS, err := fs.Sub(webassets.Files, "assets")
+	if err != nil {
+		return nil, err
+	}
+	s.mux.Handle("GET /assets/", http.StripPrefix("/assets/", http.FileServer(http.FS(assetFS))))
 	s.mux.HandleFunc("GET /", s.home)
 	s.mux.HandleFunc("GET /api/health", s.health)
 	s.mux.HandleFunc("GET /api/profile", s.getProfile)
@@ -402,11 +445,17 @@ func (s *Server) daily(w http.ResponseWriter, r *http.Request) {
 }
 
 type Card struct {
-	Key     string `json:"key"`
-	Name    string `json:"name"`
-	Meaning string `json:"meaning"`
-	Date    string `json:"date"`
-	DrawnAt string `json:"drawnAt"`
+	Key         string `json:"key"`
+	Name        string `json:"name"`
+	Meaning     string `json:"meaning"`
+	Date        string `json:"date"`
+	DrawnAt     string `json:"drawnAt"`
+	Image       string `json:"image"`
+	Artist      string `json:"artist"`
+	Edition     string `json:"edition"`
+	SourcePage  string `json:"sourcePage"`
+	OriginalURL string `json:"originalURL"`
+	License     string `json:"license"`
 }
 
 type deckCard struct{ Key, Name, Meaning string }
@@ -421,7 +470,11 @@ func (s *Server) getCard(ctx context.Context, date string) (Card, error) {
 	}
 	for _, c := range deck {
 		if c.Key == key {
-			return Card{Key: c.Key, Name: c.Name, Meaning: c.Meaning, Date: date, DrawnAt: at}, nil
+			asset, ok := s.tarotAssets[c.Key]
+			if !ok {
+				return Card{}, fmt.Errorf("missing tarot asset metadata for %q", c.Key)
+			}
+			return Card{Key: c.Key, Name: c.Name, Meaning: c.Meaning, Date: date, DrawnAt: at, Image: asset.LocalPath, Artist: asset.Artist, Edition: asset.Edition, SourcePage: asset.SourcePage, OriginalURL: asset.OriginalURL, License: asset.License}, nil
 		}
 	}
 	return Card{}, sql.ErrNoRows
@@ -941,7 +994,7 @@ func Today() string                     { return time.Now().Format("2006-01-02")
 func LoadConfig() (string, string) {
 	addr := os.Getenv("ADDR")
 	if addr == "" {
-		addr = ":8080"
+		addr = ":8081"
 	}
 	db := os.Getenv("DATABASE_PATH")
 	if db == "" {

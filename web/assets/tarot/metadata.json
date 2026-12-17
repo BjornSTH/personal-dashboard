@@ -1,0 +1,222 @@
+[
+  {
+    "key": "fool",
+    "filename": "fool.jpeg",
+    "localPath": "/assets/tarot/fool.jpeg",
+    "artist": "Pamela Colman Smith",
+    "edition": "Rider–Waite–Smith, Roses & Lilies (1909)",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:RWS1909_-_00_Fool.jpeg",
+    "originalURL": "https://upload.wikimedia.org/wikipedia/commons/6/6e/RWS1909_-_00_Fool.jpeg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+    "license": "Public domain (PD-old-70-expired; Wikimedia Commons PDM)"
+  },
+  {
+    "key": "magician",
+    "filename": "magician.jpeg",
+    "localPath": "/assets/tarot/magician.jpeg",
+    "artist": "Pamela Colman Smith",
+    "edition": "Rider–Waite–Smith, Roses & Lilies (1909)",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:RWS1909_-_01_Magician.jpeg",
+    "originalURL": "https://upload.wikimedia.org/wikipedia/commons/b/b0/RWS1909_-_01_Magician.jpeg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+    "license": "Public domain (PD-old-70-expired; Wikimedia Commons PDM)"
+  },
+  {
+    "key": "priestess",
+    "filename": "priestess.jpeg",
+    "localPath": "/assets/tarot/priestess.jpeg",
+    "artist": "Pamela Colman Smith",
+    "edition": "Rider–Waite–Smith, Roses & Lilies (1909)",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:RWS1909_-_02_High_Priestess.jpeg",
+    "originalURL": "https://upload.wikimedia.org/wikipedia/commons/2/26/RWS1909_-_02_High_Priestess.jpeg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+    "license": "Public domain (PD-old-70-expired; Wikimedia Commons PDM)"
+  },
+  {
+    "key": "empress",
+    "filename": "empress.jpeg",
+    "localPath": "/assets/tarot/empress.jpeg",
+    "artist": "Pamela Colman Smith",
+    "edition": "Rider–Waite–Smith, Roses & Lilies (1909)",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:RWS1909_-_03_Empress.jpeg",
+    "originalURL": "https://upload.wikimedia.org/wikipedia/commons/7/70/RWS1909_-_03_Empress.jpeg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+    "license": "Public domain (PD-old-70-expired; Wikimedia Commons PDM)"
+  },
+  {
+    "key": "emperor",
+    "filename": "emperor.jpeg",
+    "localPath": "/assets/tarot/emperor.jpeg",
+    "artist": "Pamela Colman Smith",
+    "edition": "Rider–Waite–Smith, Roses & Lilies (1909)",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:RWS1909_-_04_Emperor.jpeg",
+    "originalURL": "https://upload.wikimedia.org/wikipedia/commons/b/b4/RWS1909_-_04_Emperor.jpeg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+    "license": "Public domain (PD-old-70-expired; Wikimedia Commons PDM)"
+  },
+  {
+    "key": "hierophant",
+    "filename": "hierophant.jpeg",
+    "localPath": "/assets/tarot/hierophant.jpeg",
+    "artist": "Pamela Colman Smith",
+    "edition": "Rider–Waite–Smith, Roses & Lilies (1909)",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:RWS1909_-_05_Hierophant.jpeg",
+    "originalURL": "https://upload.wikimedia.org/wikipedia/commons/7/70/RWS1909_-_05_Hierophant.jpeg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+    "license": "Public domain (PD-old-70-expired; Wikimedia Commons PDM)"
+  },
+  {
+    "key": "lovers",
+    "filename": "lovers.jpeg",
+    "localPath": "/assets/tarot/lovers.jpeg",
+    "artist": "Pamela Colman Smith",
+    "edition": "Rider–Waite–Smith, Roses & Lilies (1909)",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:RWS1909_-_06_Lovers.jpeg",
+    "originalURL": "https://upload.wikimedia.org/wikipedia/commons/8/87/RWS1909_-_06_Lovers.jpeg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+    "license": "Public domain (PD-old-70-expired; Wikimedia Commons PDM)"
+  },
+  {
+    "key": "chariot",
+    "filename": "chariot.jpeg",
+    "localPath": "/assets/tarot/chariot.jpeg",
+    "artist": "Pamela Colman Smith",
+    "edition": "Rider–Waite–Smith, Roses & Lilies (1909)",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:RWS1909_-_07_Chariot.jpeg",
+    "originalURL": "https://upload.wikimedia.org/wikipedia/commons/a/aa/RWS1909_-_07_Chariot.jpeg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+    "license": "Public domain (PD-old-70-expired; Wikimedia Commons PDM)"
+  },
+  {
+    "key": "strength",
+    "filename": "strength.jpeg",
+    "localPath": "/assets/tarot/strength.jpeg",
+    "artist": "Pamela Colman Smith",
+    "edition": "Rider–Waite–Smith, Roses & Lilies (1909)",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:RWS1909_-_08_Strength.jpeg",
+    "originalURL": "https://upload.wikimedia.org/wikipedia/commons/2/29/RWS1909_-_08_Strength.jpeg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+    "license": "Public domain (PD-old-70-expired; Wikimedia Commons PDM)"
+  },
+  {
+    "key": "hermit",
+    "filename": "hermit.jpeg",
+    "localPath": "/assets/tarot/hermit.jpeg",
+    "artist": "Pamela Colman Smith",
+    "edition": "Rider–Waite–Smith, Roses & Lilies (1909)",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:RWS1909_-_09_Hermit.jpeg",
+    "originalURL": "https://upload.wikimedia.org/wikipedia/commons/2/28/RWS1909_-_09_Hermit.jpeg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+    "license": "Public domain (PD-old-70-expired; Wikimedia Commons PDM)"
+  },
+  {
+    "key": "wheel",
+    "filename": "wheel.jpeg",
+    "localPath": "/assets/tarot/wheel.jpeg",
+    "artist": "Pamela Colman Smith",
+    "edition": "Rider–Waite–Smith, Roses & Lilies (1909)",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:RWS1909_-_10_Wheel_of_Fortune.jpeg",
+    "originalURL": "https://upload.wikimedia.org/wikipedia/commons/8/8a/RWS1909_-_10_Wheel_of_Fortune.jpeg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+    "license": "Public domain (PD-old-70-expired; Wikimedia Commons PDM)"
+  },
+  {
+    "key": "justice",
+    "filename": "justice.jpeg",
+    "localPath": "/assets/tarot/justice.jpeg",
+    "artist": "Pamela Colman Smith",
+    "edition": "Rider–Waite–Smith, Roses & Lilies (1909)",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:RWS1909_-_11_Justice.jpeg",
+    "originalURL": "https://upload.wikimedia.org/wikipedia/commons/4/4f/RWS1909_-_11_Justice.jpeg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+    "license": "Public domain (PD-old-70-expired; Wikimedia Commons PDM)"
+  },
+  {
+    "key": "hanged",
+    "filename": "hanged.jpeg",
+    "localPath": "/assets/tarot/hanged.jpeg",
+    "artist": "Pamela Colman Smith",
+    "edition": "Rider–Waite–Smith, Roses & Lilies (1909)",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:RWS1909_-_12_Hanged_Man.jpeg",
+    "originalURL": "https://upload.wikimedia.org/wikipedia/commons/a/ab/RWS1909_-_12_Hanged_Man.jpeg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+    "license": "Public domain (PD-old-70-expired; Wikimedia Commons PDM)"
+  },
+  {
+    "key": "death",
+    "filename": "death.jpeg",
+    "localPath": "/assets/tarot/death.jpeg",
+    "artist": "Pamela Colman Smith",
+    "edition": "Rider–Waite–Smith, Roses & Lilies (1909)",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:RWS1909_-_13_Death.jpeg",
+    "originalURL": "https://upload.wikimedia.org/wikipedia/commons/e/e9/RWS1909_-_13_Death.jpeg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+    "license": "Public domain (PD-old-70-expired; Wikimedia Commons PDM)"
+  },
+  {
+    "key": "temperance",
+    "filename": "temperance.jpeg",
+    "localPath": "/assets/tarot/temperance.jpeg",
+    "artist": "Pamela Colman Smith",
+    "edition": "Rider–Waite–Smith, Roses & Lilies (1909)",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:RWS1909_-_14_Temperance.jpeg",
+    "originalURL": "https://upload.wikimedia.org/wikipedia/commons/9/9e/RWS1909_-_14_Temperance.jpeg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+    "license": "Public domain (PD-old-70-expired; Wikimedia Commons PDM)"
+  },
+  {
+    "key": "devil",
+    "filename": "devil.jpeg",
+    "localPath": "/assets/tarot/devil.jpeg",
+    "artist": "Pamela Colman Smith",
+    "edition": "Rider–Waite–Smith, Roses & Lilies (1909)",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:RWS1909_-_15_Devil.jpeg",
+    "originalURL": "https://upload.wikimedia.org/wikipedia/commons/2/26/RWS1909_-_15_Devil.jpeg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+    "license": "Public domain (PD-old-70-expired; Wikimedia Commons PDM)"
+  },
+  {
+    "key": "tower",
+    "filename": "tower.jpeg",
+    "localPath": "/assets/tarot/tower.jpeg",
+    "artist": "Pamela Colman Smith",
+    "edition": "Rider–Waite–Smith, Roses & Lilies (1909)",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:RWS1909_-_16_Tower.jpeg",
+    "originalURL": "https://upload.wikimedia.org/wikipedia/commons/2/2a/RWS1909_-_16_Tower.jpeg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+    "license": "Public domain (PD-old-70-expired; Wikimedia Commons PDM)"
+  },
+  {
+    "key": "star",
+    "filename": "star.jpeg",
+    "localPath": "/assets/tarot/star.jpeg",
+    "artist": "Pamela Colman Smith",
+    "edition": "Rider–Waite–Smith, Roses & Lilies (1909)",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:RWS1909_-_17_Star.jpeg",
+    "originalURL": "https://upload.wikimedia.org/wikipedia/commons/4/44/RWS1909_-_17_Star.jpeg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+    "license": "Public domain (PD-old-70-expired; Wikimedia Commons PDM)"
+  },
+  {
+    "key": "moon",
+    "filename": "moon.jpeg",
+    "localPath": "/assets/tarot/moon.jpeg",
+    "artist": "Pamela Colman Smith",
+    "edition": "Rider–Waite–Smith, Roses & Lilies (1909)",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:RWS1909_-_18_Moon.jpeg",
+    "originalURL": "https://upload.wikimedia.org/wikipedia/commons/3/3d/RWS1909_-_18_Moon.jpeg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+    "license": "Public domain (PD-old-70-expired; Wikimedia Commons PDM)"
+  },
+  {
+    "key": "sun",
+    "filename": "sun.jpeg",
+    "localPath": "/assets/tarot/sun.jpeg",
+    "artist": "Pamela Colman Smith",
+    "edition": "Rider–Waite–Smith, Roses & Lilies (1909)",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:RWS1909_-_19_Sun.jpeg",
+    "originalURL": "https://upload.wikimedia.org/wikipedia/commons/e/e1/RWS1909_-_19_Sun.jpeg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+    "license": "Public domain (PD-old-70-expired; Wikimedia Commons PDM)"
+  },
+  {
+    "key": "judgement",
+    "filename": "judgement.jpeg",
+    "localPath": "/assets/tarot/judgement.jpeg",
+    "artist": "Pamela Colman Smith",
+    "edition": "Rider–Waite–Smith, Roses & Lilies (1909)",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:RWS1909_-_20_Judgement.jpeg",
+    "originalURL": "https://upload.wikimedia.org/wikipedia/commons/8/8b/RWS1909_-_20_Judgement.jpeg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+    "license": "Public domain (PD-old-70-expired; Wikimedia Commons PDM)"
+  },
+  {
+    "key": "world",
+    "filename": "world.jpeg",
+    "localPath": "/assets/tarot/world.jpeg",
+    "artist": "Pamela Colman Smith",
+    "edition": "Rider–Waite–Smith, Roses & Lilies (1909)",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:RWS1909_-_21_World.jpeg",
+    "originalURL": "https://upload.wikimedia.org/wikipedia/commons/a/a4/RWS1909_-_21_World.jpeg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+    "license": "Public domain (PD-old-70-expired; Wikimedia Commons PDM)"
+  }
+]

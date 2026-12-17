@@ -23,3 +23,8 @@
 | POST | `/api/news/adaptation/reset` | Удалить реакции, сохранив профиль/привычки |
 
 При первом запросе к `daily-content` без профиля поле `horoscope` отсутствует; клиент показывает приглашение заполнить дату рождения. Тело `GET /api/news` включает `articles`, `sources`, `issues` и `updatedAt`.
+
+
+### Карта Таро
+
+Успешные `GET /api/tarot` (если карта уже сохранена) и `POST /api/tarot/draw` возвращают объект `card` с `key`, `name`, `meaning`, `date`, `drawnAt` и метаданными оригинального изображения: `image` (локальный путь `/assets/tarot/...jpeg`), `artist`, `edition`, `sourcePage`, `originalURL`, `license`. Изображение обслуживается приложением локально; поле `sourcePage` ведёт на Commons для атрибуции.

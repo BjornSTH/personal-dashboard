@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"log"
+	"net"
 	"net/http"
 	"os"
 	"os/signal"
@@ -48,8 +49,12 @@ func main() {
 			log.Printf("graceful shutdown: %v", err)
 		}
 	}()
-	log.Printf("dashboard listening on %s", addr)
-	if err := server.ListenAndServe(); err != nil && !errors.Is(err, http.ErrServerClosed) {
+	listener, err := net.Listen("tcp", addr)
+	if err != nil {
+		log.Fatalf("cannot listen on %s (the address may already be in use): %v", addr, err)
+	}
+	log.Printf("dashboard listening on %s", listener.Addr())
+	if err := server.Serve(listener); err != nil && !errors.Is(err, http.ErrServerClosed) {
 		log.Fatalf("http server: %v", err)
 	}
 }

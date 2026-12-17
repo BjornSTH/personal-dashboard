@@ -133,6 +133,9 @@ func TestTarotOncePerDateAndDiceBounds(t *testing.T) {
 	if first.Card.Key == "" || first.Card.Key != second.Card.Key {
 		t.Fatalf("tarot not stable: %s %s", a.Body.String(), b.Body.String())
 	}
+	if first.Card.Image != "/assets/tarot/"+first.Card.Key+".jpeg" || first.Card.Artist != "Pamela Colman Smith" || first.Card.SourcePage == "" || first.Card.License == "" {
+		t.Fatalf("tarot image metadata missing or mismatched: %+v", first.Card)
+	}
 	var count int
 	_ = s.db.QueryRow(`SELECT count(*) FROM tarot_draws WHERE selected_date=?`, "2026-12-17").Scan(&count)
 	if count != 1 {
@@ -147,6 +150,39 @@ func TestTarotOncePerDateAndDiceBounds(t *testing.T) {
 		if w.Code != 201 || got.Result < 1 || got.Result > 6 {
 			t.Fatalf("invalid dice response %d: %s", w.Code, w.Body.String())
 		}
+	}
+}
+
+func TestAllTarotScansAreMappedAndServedLocally(t *testing.T) {
+	s, _, _ := fixture(t)
+	if len(s.tarotAssets) != 22 {
+		t.Fatalf("got %d tarot image records, want 22", len(s.tarotAssets))
+	}
+	for _, card := range deck {
+		asset, ok := s.tarotAssets[card.Key]
+		if !ok || asset.LocalPath == "" {
+			t.Errorf("missing local asset for %q", card.Key)
+			continue
+		}
+		w := call(t, s.Handler(), "GET", asset.LocalPath, "")
+		if w.Code != http.StatusOK || !strings.HasPrefix(w.Header().Get("Content-Type"), "image/jpeg") || len(w.Body.Bytes()) < 1000 {
+			t.Errorf("asset %s: status=%d type=%q bytes=%d", asset.LocalPath, w.Code, w.Header().Get("Content-Type"), w.Body.Len())
+		}
+	}
+}
+
+func TestLoadConfigUses8081AndHonorsAddressOverride(t *testing.T) {
+	t.Setenv("ADDR", "")
+	t.Setenv("DATABASE_PATH", "")
+	t.Setenv("NEWS_SOURCES", "")
+	addr, _ := LoadConfig()
+	if addr != ":8081" {
+		t.Fatalf("default address=%q, want :8081", addr)
+	}
+	t.Setenv("ADDR", "127.0.0.1:9123")
+	addr, _ = LoadConfig()
+	if addr != "127.0.0.1:9123" {
+		t.Fatalf("address override=%q", addr)
 	}
 }
 

@@ -4,3 +4,23 @@ html[data-theme=dark]{color-scheme:dark;--bg:#151c19;--surface:#202925;--surface
 @media(max-width:1050px){.shell{padding:0 24px}.dashboard{grid-template-columns:1fr 1fr;grid-template-areas:'profile calendar' 'habits habits' 'news news' 'daily tarot' 'dice dice'}.profile-card{grid-row:span 1}.news-list{grid-template-columns:repeat(2,minmax(0,1fr))}.news-card{min-height:0}}
 @media(max-width:620px){.shell{padding:0 15px}.topbar{height:69px}.brand{font-size:14px}.brand-mark{width:34px;height:34px}.top-date{display:none}.theme-toggle{padding:8px 10px}.theme-toggle span:last-child{font-size:10px}.intro{display:block;padding:26px 0 18px}.intro h1{font-size:26px}.intro-sub{font-size:12px;max-width:330px}.date-chip{display:inline-flex;margin-top:14px;font-size:10px}.dashboard{display:flex;flex-direction:column;gap:12px}.card{width:100%;padding:17px;border-radius:17px}.profile-card{order:1}.calendar-card{order:2}.habits-card{order:3}.news-card{order:4}.daily-card{order:5}.tarot-card{order:6}.dice-card{order:7}.news-list{grid-template-columns:1fr}.news-item h3{font-size:14px}.news-summary{font-size:11px}.news-card{min-height:250px}.calendar-day,.day-button{height:37px}.day-button{font-size:12px}.calendar-grid{gap:4px}.calendar-footer{font-size:9px}footer{gap:12px;font-size:9px}.profile-bottom{gap:6px}.interest-grid{grid-template-columns:1fr 1fr}.daily-quote{font-size:16px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* Profile editor collapse, animated dice, and local tarot scans */
+.profile-editor{display:grid;grid-template-rows:1fr;opacity:1;transition:grid-template-rows .32s ease,opacity .22s ease}
+.profile-editor-inner{min-height:0;overflow:hidden}
+.profile-card.is-collapsed .profile-editor{grid-template-rows:0fr;opacity:0}
+.profile-summary{padding:10px 0 2px;color:var(--muted);font-size:11px}
+.profile-summary p{margin:0 0 5px}
+.profile-card:not(.is-collapsed) .profile-summary{display:none}
+.profile-summary[hidden]{display:none}
+.profile-summary .text-button{color:var(--green);font-weight:700}
+.dice-result{gap:12px;perspective:500px}
+.die-token{display:grid;place-items:center;flex:none;width:50px;height:50px;border:1px solid #b7cfc2;border-radius:13px;background:var(--surface);color:var(--green);font:800 13px Manrope,sans-serif;box-shadow:0 3px 8px #18352a18}
+.dice-outcome{display:flex;align-items:baseline;gap:8px;min-width:76px}
+.dice-result.is-rolling .die-token{animation:dice-tumble .82s ease-in-out infinite}
+.dice-result.is-rolling .dice-outcome{color:var(--muted)}
+.dice-result.is-error .dice-outcome{color:#8b4e37}
+@keyframes dice-tumble{0%{transform:translateY(0) rotateX(0) rotateY(0) rotateZ(0)}22%{transform:translateY(-9px) rotateX(95deg) rotateY(120deg) rotateZ(25deg)}53%{transform:translateY(1px) rotateX(205deg) rotateY(235deg) rotateZ(-20deg)}78%{transform:translateY(-5px) rotateX(310deg) rotateY(320deg) rotateZ(12deg)}100%{transform:translateY(0) rotateX(360deg) rotateY(360deg) rotateZ(0)}}
+.tarot-image{display:block;width:auto;height:auto;max-width:min(100%,190px);max-height:220px;object-fit:contain;border-radius:5px;box-shadow:0 5px 16px #18352a26}
+.tarot-attribution{font-size:9px!important;color:var(--muted);max-width:250px;overflow-wrap:anywhere}
+@media(prefers-reduced-motion:reduce){.profile-editor{transition:none}.dice-result.is-rolling .die-token{animation:none}}

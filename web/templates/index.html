@@ -20,6 +20,8 @@
       <div class="dashboard">
         <section class="card profile-card" aria-labelledby="profile-title">
           <div class="card-head"><div><p class="eyebrow">О ВАС</p><h2 id="profile-title">Профиль</h2></div><span class="avatar" id="avatar">Я</span></div>
+          <div class="profile-editor" id="profile-editor">
+          <div class="profile-editor-inner">
           <form id="profile-form" class="profile-form">
             <label>Как к вам обращаться<input id="display-name" name="displayName" maxlength="60" placeholder="Ваше имя"></label>
             <label>Дата рождения<input id="birth-date" name="birthDate" type="date" required></label>
@@ -30,6 +32,12 @@
             <button type="submit" class="button button-primary" id="save-profile">Сохранить профиль</button>
             <p class="form-status" id="profile-status" role="status" aria-live="polite"></p>
           </form>
+          </div>
+          </div>
+          <div class="profile-summary" id="profile-summary" hidden>
+            <p id="profile-summary-text"></p>
+            <button type="button" class="text-button" id="toggle-profile" aria-expanded="true" aria-controls="profile-editor">Свернуть профиль</button>
+          </div>
           <div class="profile-bottom"><span class="muted">Подборка учитывает ваши интересы и реакции.</span><button type="button" class="text-button" id="reset-adaptation">Сбросить адаптацию</button></div>
         </section>
 
@@ -74,7 +82,7 @@
         <section class="card dice-card" aria-labelledby="dice-title">
           <div class="card-head"><div><p class="eyebrow">СЛУЧАЙНЫЙ ВЫБОР</p><h2 id="dice-title">Бросок кубика</h2></div><span class="dice-icon" aria-hidden="true">⚄</span></div>
           <div class="dice-controls"><label for="dice-sides">Кубик</label><select id="dice-sides"><option value="6">d6</option><option value="20">d20</option><option value="4">d4</option><option value="8">d8</option><option value="10">d10</option><option value="12">d12</option><option value="100">d100</option></select><button type="button" id="roll-dice" class="button button-primary">Бросить</button></div>
-          <div class="dice-result" id="dice-result"><span class="dice-placeholder">—</span><small>Новый бросок</small></div>
+          <div class="dice-result" id="dice-result" role="status" aria-live="polite"><span class="die-token" aria-hidden="true">d6</span><span class="dice-outcome"><strong class="dice-placeholder">—</strong><small>Новый бросок</small></span></div>
           <div class="roll-history"><span class="mini-label">ИСТОРИЯ ЭТОГО ДНЯ</span><div id="dice-history" class="history-list">Пока бросков нет</div></div>
           <p class="disclaimer">Развлекательный инструмент</p>
         </section>
